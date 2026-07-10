@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>산업안전기사 실기 필답형 문제집</title>
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F4C430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="산안기">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F3EA;
+    --paper-shade: #EFE9DA;
+    --line: #E5DFCF;
+    --ink: #1A1A1A;
+    --ink-soft: #3A3A3A;
+    --muted: #6B6B6B;
+    --muted-line: #B8B0A0;
+    --yellow: #F4C430;
+    --yellow-deep: #D9AA0E;
+    --red: #C8412C;
+    --green: #4A6B3A;
+    --shadow: rgba(26, 26, 26, 0.06);
+    --shadow-strong: rgba(26, 26, 26, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 80px;
+  }
+
+  /* Paper grid texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(180, 170, 145, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180, 170, 145, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  /* ==== Header ==== */
+  header {
+    padding: 48px 0 32px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 32px;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  h1 .highlight {
+    background: linear-gradient(180deg, transparent 60%, var(--yellow) 60%);
+    padding: 0 4px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  /* ==== Stats ==== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 32px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .stat {
+    padding: 16px 18px;
+    border-right: 1px solid var(--muted-line);
+    position: relative;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat-value .unit {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--paper-shade);
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ==== Toolbar ==== */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    z-index: 20;
+    margin-bottom: 24px;
+  }
+  .toolbar::before {
+    content: '';
+    position: absolute;
+    left: -100vw; right: -100vw; top: 0; bottom: 0;
+    background: var(--paper);
+    z-index: -1;
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .filter-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 8px;
+    min-width: 45px;
+  }
+  .chip {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-size: 13px;
+    padding: 6px 14px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip:hover { background: var(--paper-shade); }
+  .chip.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .chip .count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    opacity: 0.65;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    padding: 0 12px;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-box .search-icon {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ==== Question Card ==== */
+  .question-card {
+    background: var(--paper);
+    border: 1px solid var(--muted-line);
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 1px 0 var(--shadow);
+    transition: opacity 0.2s;
+  }
+  .question-card.completed {
+    background: linear-gradient(0deg, rgba(74, 107, 58, 0.04), rgba(74, 107, 58, 0.04)), var(--paper);
+    border-color: var(--green);
+  }
+  .question-card.hidden { display: none; }
+
+  .card-header {
+    padding: 18px 22px 14px;
+    border-bottom: 1px dashed var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .q-number {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--ink);
+    min-width: 48px;
+    padding-top: 2px;
+  }
+  .q-meta {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .freq-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .freq-5 { background: var(--yellow); color: var(--ink); border: 1px solid var(--yellow-deep); }
+  .freq-4 { background: #F5E6B4; color: var(--ink); border: 1px solid #C8A73B; }
+  .freq-3 { background: #E8E0C8; color: var(--ink); border: 1px solid #A69660; }
+  .freq-2 { background: var(--paper-shade); color: var(--muted); border: 1px solid var(--muted-line); }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .card-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .icon-btn {
+    background: none;
+    border: 1px solid var(--line);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: all 0.15s;
+    font-size: 15px;
+  }
+  .icon-btn:hover { background: var(--paper-shade); color: var(--ink); }
+  .icon-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .icon-btn.completed-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .icon-btn.bookmark-btn.active {
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  .card-body { padding: 20px 22px; }
+  .question-text {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  /* Notebook lined textarea */
+  .answer-input-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .answer-input-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .save-indicator {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .save-indicator.show { opacity: 1; }
+  .answer-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 14px;
+    border: 1px solid var(--muted-line);
+    background:
+      repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        var(--line) 27px,
+        var(--line) 28px
+      ),
+      var(--paper);
+    font-family: 'Pretendard Variable', sans-serif;
+    font-size: 14px;
+    line-height: 28px;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .answer-input:focus {
+    border-color: var(--ink);
+    border-width: 1px;
+  }
+
+  .answer-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.15s;
+  }
+  .answer-toggle:hover { background: transparent; color: var(--ink); }
+  .answer-toggle .arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .answer-toggle.expanded .arrow { transform: rotate(90deg); }
+
+  .model-answer {
+    display: none;
+    margin-top: 16px;
+    background: var(--paper-shade);
+    border-left: 3px solid var(--yellow);
+    padding: 18px 20px;
+    position: relative;
+  }
+  .model-answer.show { display: block; }
+  .model-answer-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .model-answer-label::before {
+    content: '✓';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    line-height: 16px;
+    font-size: 11px;
+  }
+  .model-answer-content {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    font-family: 'Pretendard Variable', sans-serif;
+  }
+  .model-answer-content strong {
+    color: var(--ink);
+    font-weight: 700;
+    background: linear-gradient(180deg, transparent 65%, rgba(244, 196, 48, 0.5) 65%);
+    padding: 0 2px;
+  }
+
+  /* ==== Empty state ==== */
+  .empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+  .empty h3 {
+    font-family: 'Noto Serif KR', serif;
+    color: var(--ink);
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+
+  /* ==== Data manager ==== */
+  .data-manager {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--muted-line);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .data-manager-info {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .data-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .text-btn {
+    background: transparent;
+    border: 1px solid var(--muted-line);
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .text-btn:hover { background: var(--paper-shade); border-color: var(--ink); }
+  .text-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+  /* ==== Toast ==== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 100;
+    letter-spacing: 0.02em;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ==== Footer stamp ==== */
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stamp {
+    border: 2px solid var(--red);
+    color: var(--red);
+    padding: 4px 10px;
+    font-weight: 600;
+    transform: rotate(-2deg);
+  }
+
+  /* ==== Mobile ==== */
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    header { padding: 32px 0 24px; }
+    h1 { font-size: 30px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: 1px solid var(--muted-line); }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--muted-line); }
+    .stat-value { font-size: 22px; }
+    .card-header { padding: 16px 16px 12px; flex-wrap: wrap; }
+    .card-body { padding: 16px; }
+    .q-number { font-size: 24px; min-width: 40px; }
+    .question-text { font-size: 15px; }
+    .card-actions { margin-left: 0; margin-top: 8px; }
+    .filter-row { gap: 6px; }
+    .chip { font-size: 12px; padding: 5px 10px; }
+    .toolbar { padding: 12px 0; }
+  }
+
+  /* ==== Print ==== */
+  @media print {
+    body::before { display: none; }
+    .toolbar, .data-manager, .card-actions, .icon-btn, .answer-toggle { display: none !important; }
+    .model-answer { display: block !important; page-break-inside: avoid; }
+    .question-card { page-break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="eyebrow">
+    <span>KOSHA · Practical Exam Study</span>
+    <span id="today"></span>
+  </div>
+  <h1>산업안전기사 <span class="highlight">필답형</span> 문제집</h1>
+  <div class="subtitle">반복출제횟수 기준으로 정리한 서술형 문제 · 답을 직접 써보고 모범답안과 비교하세요</div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Total</div>
+      <div class="stat-value"><span id="stat-total">0</span><span class="unit">문제</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value"><span id="stat-done">0</span><span class="unit">/ <span id="stat-total-2">0</span></span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Bookmarked</div>
+      <div class="stat-value"><span id="stat-bookmark">0</span><span class="unit">개</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Written</div>
+      <div class="stat-value"><span id="stat-written">0</span><span class="unit">개</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="filter-row">
+    <span class="filter-label">Freq</span>
+    <button class="chip active" data-filter="freq" data-value="all">전체 <span class="count" id="c-all">0</span></button>
+    <button class="chip" data-filter="freq" data-value="5">5회+ <span class="count" id="c-5">0</span></button>
+    <button class="chip" data-filter="freq" data-value="4">4회+ <span class="count" id="c-4">0</span></button>
+    <button class="chip" data-filter="freq" data-value="3">3회+ <span class="count" id="c-3">0</span></button>
+    <button class="chip" data-filter="freq" data-value="2">2회+ <span class="count" id="c-2">0</span></button>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Status</span>
+    <button class="chip active" data-filter="status" data-value="all">전체</button>
+    <button class="chip" data-filter="status" data-value="todo">미완료</button>
+    <button class="chip" data-filter="status" data-value="done">완료</button>
+    <button class="chip" data-filter="status" data-value="bookmark">북마크</button>
+  </div>
+  <div class="search-row">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="문제 검색 (예: 크레인, 방폭, 아세틸렌...)">
+    </div>
+  </div>
+</div>
+
+<div id="question-list"></div>
+
+<div class="empty" id="empty" style="display:none;">
+  <div class="empty-icon">◯</div>
+  <h3>조건에 맞는 문제가 없습니다</h3>
+  <div>필터를 조정하거나 검색어를 변경해보세요</div>
+</div>
+
+<div class="data-manager">
+  <div class="data-manager-info">
+    <span id="storage-info">진행 상황은 이 브라우저에 자동 저장됩니다</span>
+  </div>
+  <div class="data-actions">
+    <button class="text-btn" id="btn-export">데이터 내보내기</button>
+    <button class="text-btn" id="btn-import">데이터 불러오기</button>
+    <button class="text-btn danger" id="btn-reset">전체 초기화</button>
+  </div>
+</div>
+
+<footer>
+  <div>산업안전기사 실기 필답형 · v1.0</div>
+  <div class="stamp">Study</div>
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="import-file" accept=".json" style="display:none;">
+
+<script>
+// 산업안전기사 실기 필답형 문제 데이터
+// freq: 반복출제횟수 (5=5회이상, 4=4회이상, 3=3회이상, 2=2회이상, 1=기타)
+const QUESTIONS = [
+  // === 5회이상 ===
+  {
+    id: 1, freq: 5, tag: "인간공학",
+    q: "양립성(Compatibility)의 정의를 설명하고, 그 종류 3가지를 예시와 함께 쓰시오.",
+    a: "**정의**: 체계에 주어지는 자극과 반응들 간에, 혹은 자극과 반응들의 개념, 공간, 운동적 관계가 인간의 기대와 모순되지 않는 성질\n\n**종류**:\n① 개념 양립성: 온수 손잡이는 빨간색, 냉수 손잡이는 파란색\n② 공간 양립성: 오른쪽 버튼을 누르면 오른쪽 기계가 작동\n③ 운동 양립성: 조종장치를 오른쪽으로 움직이면 기계나 표시장치도 오른쪽으로 움직인다"
+  },
+  {
+    id: 2, freq: 5, tag: "인간공학",
+    q: "인간-기계 통합시스템의 정보처리 과정을 순서대로 쓰시오.",
+    a: "정보입력 → 감지기능 → 정보처리 및 의사결정 → 행동기능 → 출력\n\n※ 정보보관은 정보처리 및 의사결정과 상호작용"
+  },
+  {
+    id: 3, freq: 5, tag: "기계안전",
+    q: "방호조치를 하지 아니하고는 양도·대여·설치 또는 진열할 수 없는 기계·기구와 그 방호장치를 쓰시오.",
+    a: "① 예초기 - 날접촉 예방장치\n② 금속절단기 - 날접촉 예방장치\n③ 공기압축기 - 압력방출장치\n④ 원심기 - 회전체 접촉 예방장치\n⑤ 지게차 - 헤드가드, 백레스트, 전조등, 후미등, 안전벨트"
+  },
+  {
+    id: 4, freq: 5, tag: "기계안전",
+    q: "롤러기 급정지장치의 원주속도에 따른 급정지거리를 쓰시오.",
+    a: "① 앞면 롤러의 표면속도가 30m/min 미만인 경우: 앞면 롤러 원주의 1/3 이내\n② 앞면 롤러의 표면속도가 30m/min 이상인 경우: 앞면 롤러 원주의 1/2.5 이내"
+  },
+  {
+    id: 5, freq: 5, tag: "건설안전",
+    q: "비계 작업 시작 전 점검사항 4가지를 쓰시오.",
+    a: "① 손잡이의 탈락 여부\n② 발판재료의 손상 여부 및 부착 또는 걸림 상태\n③ 연결재료 및 연결철물의 손상 또는 부식 상태\n④ 해당 비계의 연결부 또는 접속부의 풀림 상태"
+  },
+  {
+    id: 6, freq: 5, tag: "전기안전",
+    q: "봄철 정전기 예방 대책 5가지를 쓰시오.",
+    a: "① 접지\n② 가습(공기 중 습도 유지)\n③ 제전기 사용\n④ 도전성 재료 사용\n⑤ 대전방지제 사용"
+  },
+  {
+    id: 7, freq: 5, tag: "화학안전",
+    q: "아세틸렌 용접장치의 안전기 설치위치를 쓰시오.",
+    a: "① 사업주는 아세틸렌 용접장치의 취관마다 안전기를 설치하여야 한다. 다만, 주관 및 취관에 가장 가까운 분기관마다 안전기를 부착한 경우에는 그렇지 아니하다.\n\n② 사업주는 가스용기가 발생기와 분리되어 있는 아세틸렌 용접장치에 대하여 발생기와 가스용기 사이에 안전기를 설치해야 한다."
+  },
+  {
+    id: 8, freq: 5, tag: "화학안전",
+    q: "방폭구조의 기호(2개), 그룹, 최고표면온도, 폭발등급별 안전틈새를 쓰시오.",
+    a: "**방폭구조 기호**\n• q: 충전방폭구조\n• d: 내압방폭구조\n\n**그룹**\n• 그룹Ⅰ: 광산용 전기기기\n• 그룹Ⅱ: 공장 및 산업용 전기기기\n\n**최고표면온도**\n• T1: 450℃ 이하 / T2: 300℃ / T3: 200℃ / T4: 135℃ / T5: 100℃ / T6: 85℃\n\n**폭발등급별 안전틈새**\n• ⅡA: 0.9mm 이상 (프로판)\n• ⅡB: 0.5mm 초과~0.9mm 미만 (에틸렌)\n• ⅡC: 0.5mm 이하 (수소, 아세틸렌)"
+  },
+
+  // === 4회이상 ===
+  {
+    id: 9, freq: 4, tag: "건설안전",
+    q: "가설통로의 설치기준 4가지를 쓰시오.",
+    a: "① 경사는 30도 이하일 것\n② 경사가 15도를 초과하는 경우에는 미끄러지지 아니하는 구조로 할 것\n③ 수직갱에 가설된 통로의 길이가 15m 이상인 경우에는 10m 이내마다 계단참을 설치할 것\n④ 건설공사에서 사용하는 높이 8m 이상인 비계다리에는 7m 이내마다 계단참을 설치할 것"
+  },
+  {
+    id: 10, freq: 4, tag: "안전관리",
+    q: "관리감독자 정기 안전보건교육의 내용 4가지를 쓰시오.",
+    a: "① 산업보건 및 직업병 예방에 관한 사항\n② 직무스트레스 예방 및 관리에 관한 사항\n③ 산업재해보상보험 제도에 관한 사항\n④ 관리감독자의 역할과 임무에 관한 사항"
+  },
+  {
+    id: 11, freq: 4, tag: "안전관리",
+    q: "다음 안전보건교육의 교육시간을 쓰시오. (정기교육: 사무직/판매업무/판매외/관리감독자, 채용시, 작업내용변경시, 안전보건관리책임자·관리자 신규/보수교육)",
+    a: "**정기교육**\n• 사무직: 매분기 3시간 이상\n• 판매업무: 매분기 3시간 이상\n• 판매업무 이외: 매분기 6시간 이상\n• 관리감독자 지위: 연간 16시간 이상\n\n**채용시 교육**\n• 일용근로자: 1시간 이상\n• 일용근로자 이외: 8시간 이상\n\n**작업내용 변경시 교육**\n• 일용근로자: 1시간 이상\n• 일용근로자 이외: 2시간 이상\n\n**신규/보수 교육 (시간)**\n• 안전보건관리책임자: 6 / 6\n• 안전관리자: 34 / 24\n• 보건관리자: 34 / 24\n• 건설재해예방전문지도기관 종사자: 34 / 24\n• 석면조사기관의 종사자: 34 / 24\n• 안전보건관리담당자: - / 8"
+  },
+  {
+    id: 12, freq: 4, tag: "화학안전",
+    q: "공정안전보고서(PSM)에 포함되어야 할 사항 4가지를 쓰시오.",
+    a: "① 공정안전자료\n② 공정위험성 평가서\n③ 안전운전계획\n④ 비상조치계획"
+  },
+  {
+    id: 13, freq: 4, tag: "안전관리",
+    q: "안전인증대상 보호구 5가지를 쓰시오.",
+    a: "① 안전화\n② 안전장갑\n③ 방진마스크\n④ 방독마스크\n⑤ 송기마스크\n⑥ 안전대\n⑦ 방음용 귀마개 또는 귀덮개\n\n(이 중 5가지 선택 서술)"
+  },
+  {
+    id: 14, freq: 4, tag: "기계안전",
+    q: "안전인증대상 기계 3가지를 쓰시오.",
+    a: "① 프레스\n② 크레인\n③ 압력용기"
+  },
+  {
+    id: 15, freq: 4, tag: "안전관리",
+    q: "안전인증심사의 종류 4가지와 각각의 심사기간을 쓰시오.",
+    a: "① 예비심사: 7일\n② 서면심사: 15일 (외국에서 제조한 경우 30일)\n③ 기술능력 및 생산체계 심사: 30일 (외국에서 제조한 경우 45일)\n④ 제품심사: 개별 제품심사 15일 / 형식별 제품심사 30일"
+  },
+  {
+    id: 16, freq: 4, tag: "안전관리",
+    q: "산업재해조사표의 주요 작성항목을 쓰시오. (오답이 되는 항목도 함께 학습)",
+    a: "**정답 항목**\n재해자의 국적, 재해발생일시, 발생형태, 고용형태, 휴업예상일수, 재해자의 직업, 상해종류, 기인물, 재발방지 계획, 근로손실, 작업지역 및 공정\n\n**오답 항목 (조사표에 없음)**\n보호자의 성명, 급여수준, 응급조치 내역, 재해자 복직예정, 목격자 인적사항, 가해물, 요양기관, 재해발생 후 첫 출근일자"
+  },
+  {
+    id: 17, freq: 4, tag: "기계안전",
+    q: "타워크레인 와이어로프의 사용금지 기준 4가지를 쓰시오.",
+    a: "① 꼬인 것\n② 이음매가 있는 것\n③ 지름의 감소가 공칭지름의 7%를 초과하는 것\n④ 와이어로프의 한 꼬임(스트랜드)에서 끊어진 소선의 수가 10% 이상인 것"
+  },
+  {
+    id: 18, freq: 4, tag: "건설안전",
+    q: "보일링(Boiling) 현상 방지대책 3가지를 쓰시오.",
+    a: "① 주변 수위를 저하시킨다\n② 굴착토를 즉시 매립시킨다\n③ 흙막이 벽을 깊이 설치하여 지하수의 흐름을 막는다"
+  },
+  {
+    id: 19, freq: 4, tag: "기계안전",
+    q: "지게차 헤드가드가 갖추어야 하는 사항 3가지를 쓰시오.",
+    a: "① 강도는 지게차의 최대하중의 2배 값(4톤을 넘는 값에 대해서는 4톤)의 등분포정하중에 견딜 수 있을 것\n② 상부틀의 각 개구의 폭 또는 길이가 16cm 미만일 것\n③ 운전자가 앉아 조작하거나 서서 조작하는 지게차의 헤드가드는 산업표준화법 제12조에 따른 한국산업표준에서 정하는 높이 기준 이상일 것 (좌식: 0.903m 이상 / 입식: 1.88m 이상)"
+  },
+
+  // === 3회이상 ===
+  {
+    id: 20, freq: 3, tag: "안전관리",
+    q: "하인리히, 버드, 아담스, 웨버의 사고발생 5단계를 각각 쓰시오.",
+    a: "**하인리히 (도미노 이론)**\n1) 사회적 환경 및 유전적 요소 → 2) 개인적 결함 → 3) 불안전한 행동·불안전한 상태 → 4) 사고 → 5) 재해\n\n**버드 (최신 도미노 이론)**\n1) 통제 부족(관리) → 2) 기본원인(기원) → 3) 직접원인(징후) → 4) 사고 → 5) 재해\n\n**아담스**\n1) 관리적 결함 → 2) 작전적 에러 → 3) 전술적 에러 → 4) 사고 → 5) 재해\n\n**웨버**\n1) 유전과 환경 → 2) 인간의 실수 → 3) 불안전한 행동·불안전한 상태 → 4) 사고 → 5) 상해"
+  },
+  {
+    id: 21, freq: 3, tag: "안전관리",
+    q: "하인리히의 재해예방 4원칙을 쓰시오.",
+    a: "① 예방가능의 원칙\n② 손실우연의 원칙\n③ 원인연계의 원칙(원인계기의 원칙)\n④ 대책선정의 원칙"
+  },
+  {
+    id: 22, freq: 3, tag: "안전관리",
+    q: "미 국방성(DoD, MIL-STD-882B) 위험도 분류 4가지를 쓰시오.",
+    a: "① 파국적(Catastrophic)\n② 중대재해(Critical)\n③ 경미재해(Marginal)\n④ 무시재해(Negligible)"
+  },
+  {
+    id: 23, freq: 3, tag: "안전관리",
+    q: "안전성 평가 6단계를 순서대로 쓰시오.",
+    a: "1단계: 관계자료의 정비검토(자료정비) → 2단계: 정성적 평가 → 3단계: 정량적 평가 → 4단계: 안전대책 수립(대책검토) → 5단계: 재해정보에 의한 재평가 → 6단계: FTA에 의한 재평가"
+  },
+  {
+    id: 24, freq: 3, tag: "기계안전",
+    q: "크레인, 이동식크레인, 양중기 등의 방호장치 4가지를 쓰시오.",
+    a: "① 과부하방지장치\n② 권과방지장치\n③ 비상정지장치\n④ 제동장치"
+  },
+  {
+    id: 25, freq: 3, tag: "건설안전",
+    q: "비상구 설치기준 3가지를 쓰시오.",
+    a: "① 비상구의 너비는 0.75m 이상으로 하고, 높이는 1.5m 이상으로 할 것\n② 출입구와 같은 방향에 있지 아니하고, 출입구로부터 3m 이상 떨어져 있을 것\n③ 작업장의 각 부분으로부터 하나의 비상구 또는 출입구까지의 수평거리가 50m 이하가 되도록 할 것"
+  },
+  {
+    id: 26, freq: 3, tag: "건설안전",
+    q: "달비계의 안전계수 기준을 쓰시오.",
+    a: "① 달기 와이어로프 및 달기강선의 안전계수: 10 이상\n② 달기체인 및 달기훅의 안전계수: 5 이상\n③ 달기강대와 달비계의 하부 및 상부 지점의 안전계수: 강재 2.5 이상, 목재 5 이상"
+  },
+  {
+    id: 27, freq: 3, tag: "기계안전",
+    q: "연삭기 연삭숫돌의 시험운전 시간을 쓰시오.",
+    a: "① 작업 시작 전: 1분 이상 시험운전\n② 연삭숫돌 교체 후: 3분 이상 시험운전"
+  },
+  {
+    id: 28, freq: 3, tag: "기계안전",
+    q: "기계설비의 위험점 6가지를 쓰고 각각 설명하시오.",
+    a: "① 협착점: 왕복운동을 하는 동작부분과 움직임이 없는 고정부분 사이에 형성되는 위험점\n② 끼임점: 고정부분과 회전하는 동작부분이 함께 만드는 위험점 (예: 연삭기 숫돌)\n③ 절단점: 회전하는 부분 혹은 날카로운 부분에 의해 발생하는 위험점\n④ 물림점: 회전하는 두 개의 회전체 사이에 끼일 위험점\n⑤ 접선물림점: 회전하는 부분의 접선방향으로 물려 들어갈 위험이 존재하는 곳\n⑥ 회전말림점: 원기둥의 회전형태에 옷 등이 말려들어갈 위험점"
+  },
+  {
+    id: 29, freq: 3, tag: "전기안전",
+    q: "충전전로에 대한 접근 한계거리를 다음 전압별로 쓰시오. (380V, 1.5kV, 6.6kV, 22.9kV)",
+    a: "• 380V: 30cm\n• 1.5kV: 45cm\n• 6.6kV: 60cm\n• 22.9kV: 90cm"
+  },
+  {
+    id: 30, freq: 3, tag: "화학안전",
+    q: "할로겐 소화기의 주요 원소 4가지를 쓰시오.",
+    a: "① C (탄소)\n② F (불소)\n③ Cl (염소)\n④ Br (브롬)"
+  },
+  {
+    id: 31, freq: 3, tag: "화학안전",
+    q: "산업안전보건법상 위험물질의 종류 5가지를 쓰시오.",
+    a: "① 인화성 액체 및 인화성 가스\n② 부식성 물질\n③ 급성 독성 물질\n④ 산화성 액체 및 산화성 고체\n⑤ 폭발성 물질 및 유기과산화물\n⑥ 물반응성 물질 및 인화성 고체\n\n(이 중 5가지 서술)"
+  },
+  {
+    id: 32, freq: 3, tag: "화학안전",
+    q: "다음 위험물질의 예시를 각각 쓰시오. (폭발성 물질/물반응성 물질/산화성 액체·고체/인화성 액체/인화성 가스)",
+    a: "① 폭발성 물질 및 유기과산화물: 하이드라진 유도체, 니트로소화합물\n② 물반응성 물질 및 인화성 고체: 황, 리튬\n③ 산화성 액체 및 산화성 고체: 염소산, 과망간산\n④ 인화성 액체: 아세톤\n⑤ 인화성 가스: 수소"
+  },
+  {
+    id: 33, freq: 3, tag: "화학안전",
+    q: "물질안전보건자료(MSDS) 작성·제출 제외대상 4가지를 쓰시오.",
+    a: "① 화장품\n② 농약\n③ 사료\n④ 비료"
+  },
+  {
+    id: 34, freq: 3, tag: "화학안전",
+    q: "급성 독성 물질의 분류 기준을 쓰시오. (경구, 경피, 흡입 각각)",
+    a: "① LD50(경구, 쥐)이 킬로그램당 300밀리그램(체중) 이하인 화학물질\n② LD50(경피, 토끼 또는 쥐)이 킬로그램당 1,000밀리그램(체중) 이하인 화학물질\n③ 4시간 흡입실험(쥐)에서\n  • 가스 LC50: 2,500ppm 이하\n  • 증기 LC50: 10mg/L 이하\n  • 분진 또는 미스트 LC50: 1mg/L 이하"
+  },
+  {
+    id: 35, freq: 3, tag: "화학안전",
+    q: "파열판을 설치하여야 하는 이유 3가지를 쓰시오.",
+    a: "① 반응 폭주 등 급격한 압력 상승 우려가 있는 경우\n② 급성 독성 물질의 누출로 인하여 주위의 작업환경을 오염시킬 우려가 있는 경우\n③ 운전 중 안전밸브에 이상 물질이 누적되어 안전밸브가 작동되지 아니할 우려가 있는 경우"
+  },
+  {
+    id: 36, freq: 3, tag: "안전관리",
+    q: "안전보건총괄책임자의 직무 4가지를 쓰시오.",
+    a: "① 위험성평가의 실시에 관한 사항\n② 작업의 중지\n③ 도급시 산업재해 예방 조치\n④ 산업안전보건관리비의 관계 수급인 간의 협의·조정 및 그 집행의 감독"
+  },
+  {
+    id: 37, freq: 3, tag: "건설안전",
+    q: "유해위험방지계획서 제출대상 건설공사 종류 4가지를 쓰시오.",
+    a: "① 터널 건설 등의 공사\n② 깊이 10m 이상인 굴착공사\n③ 지상 높이가 31m 이상인 건축물 또는 인공구조물\n④ 연면적 30,000㎡ 이상인 건축물\n⑤ 최대 지간길이가 50m 이상인 교량건설 등 공사\n\n(이 중 4가지 서술)"
+  },
+  {
+    id: 38, freq: 3, tag: "기계안전",
+    q: "보일러의 유지·관리를 위한 방호(안전)장치 4가지를 쓰시오.",
+    a: "① 압력방출장치\n② 압력제한스위치\n③ 고저수위조절장치\n④ 화염검출기"
+  },
+  {
+    id: 39, freq: 3, tag: "화학안전",
+    q: "HAZOP(위험과 운전분석) 가이드 워드 6가지와 의미를 쓰시오.",
+    a: "① NO/NOT: 설계의도의 완전한 부정\n② MORE/LESS: 양의 증가 혹은 감소 (정량적)\n③ AS WELL AS: 성질상의 증가 (정성적 증가)\n④ PART OF: 성질상의 감소 (정성적 감소)\n⑤ REVERSE: 설계의도의 논리적인 역\n⑥ OTHER THAN: 완전한 대체"
+  },
+  {
+    id: 40, freq: 3, tag: "안전관리",
+    q: "관계자 외 출입금지표지의 종류 3가지를 쓰시오.",
+    a: "① 허가대상물질 취급\n② 금지대상물질 취급\n③ 석면취급 및 해체·제거"
+  },
+  {
+    id: 41, freq: 3, tag: "건설안전",
+    q: "강풍에 대한 타워크레인의 안전기준을 쓰시오. (운전작업 중지 / 설치·수리·점검·해체 중지)",
+    a: "① 순간풍속 15m/sec 초과 시: 운전작업 중지\n② 순간풍속 10m/sec 초과 시: 설치·수리·점검 및 해체 작업 중지"
+  },
+  {
+    id: 42, freq: 3, tag: "건설안전",
+    q: "철골작업 중지 기상 조건 3가지를 쓰시오.",
+    a: "① 풍속이 초당 10m 이상인 경우\n② 강우량이 시간당 1mm 이상인 경우\n③ 강설량이 시간당 1cm 이상인 경우"
+  },
+  {
+    id: 43, freq: 3, tag: "건설안전",
+    q: "굴착작업 시 잠함 또는 우물통의 급격한 침하방지를 위한 준수사항 2가지를 쓰시오.",
+    a: "① 침하관계도에 따라 굴착방법 및 재하량 등을 정할 것\n② 바닥으로부터 천장 또는 보까지의 높이는 1.8m 이상으로 할 것"
+  },
+
+  // === 2회이상 ===
+  {
+    id: 44, freq: 2, tag: "안전관리",
+    q: "위험예지훈련의 4라운드(4R) 진행방식을 순서대로 쓰시오.",
+    a: "1R: 현상파악 → 2R: 본질추구 → 3R: 대책수립 → 4R: 목표설정"
+  },
+  {
+    id: 45, freq: 2, tag: "인간공학",
+    q: "파블로프(Pavlov) 조건반사설의 학습 원리 4가지를 쓰시오.",
+    a: "① 강도의 원리\n② 시간의 원리\n③ 일관성의 원리\n④ 계속성의 원리"
+  },
+  {
+    id: 46, freq: 2, tag: "산업안전보건법",
+    q: "산업안전보건법상 사업주의 의무를 쓰시오.",
+    a: "① 이 법과 이 법에 따른 명령으로 정하는 산업재해 예방을 위한 기준을 지킬 것\n② 해당 사업장의 안전 및 보건에 관한 정보를 근로자에게 제공할 것\n③ 근로자의 신체적 피로와 정신적 스트레스 등을 줄일 수 있는 쾌적한 작업환경을 조성하고 근로조건을 개선할 것"
+  },
+  {
+    id: 47, freq: 2, tag: "산업안전보건법",
+    q: "산업안전보건법상 근로자의 의무를 쓰시오.",
+    a: "① 근로자는 이 법과 이 법에 따른 명령으로 정하는 기준 등 산업재해 예방에 필요한 사항을 지켜야 한다\n② 사업주 또는 근로감독관, 공단 등 관계자가 실시하는 산업재해 방지에 관한 조치에 따라야 한다"
+  },
+  {
+    id: 48, freq: 2, tag: "인간공학",
+    q: "인체측정 자료의 응용원칙 3가지를 쓰시오.",
+    a: "① 극단치 설계(최대치수와 최소치수 설계)\n② 조절식 설계(조절범위 설계)\n③ 평균치를 기준으로 한 설계"
+  },
+  {
+    id: 49, freq: 2, tag: "인간공학",
+    q: "작업장의 조도기준을 작업 유형별로 쓰시오.",
+    a: "① 초정밀작업: 750 lux 이상\n② 정밀작업: 300 lux 이상\n③ 보통작업: 150 lux 이상\n④ 그 밖의 작업: 75 lux 이상"
+  },
+  {
+    id: 50, freq: 2, tag: "안전관리",
+    q: "FTA에 의한 재해사례 연구순서(FT도 작성순서) 4단계를 쓰시오.",
+    a: "1단계: TOP 사상의 선정\n2단계: 사상마다 재해원인 규명\n3단계: FT도 작성\n4단계: 개선계획의 작성"
+  },
+  {
+    id: 51, freq: 2, tag: "인간공학",
+    q: "Swain의 휴먼에러 분류를 심리적(독립행동) 분류와 원인의 분류로 나누어 쓰시오.",
+    a: "**심리적(독립행동) 분류**\n① Omission error (생략적 오류): 필요한 작업을 수행하지 않은 오류\n② Commission error (수행적 오류): 작업을 잘못 수행한 오류\n③ Time error (시간적 오류): 작업을 정해진 시간에 못한 오류\n④ Sequential error (순서적 오류): 작업 순서를 잘못 수행한 오류\n⑤ Extraneous error (불필요한 오류): 불필요한 작업을 수행한 오류\n\n**원인의 분류**\n① Primary error (1차 실수): 작업자 자신으로부터 발생한 에러\n② Secondary error (2차 실수): 외적 요인에 의해 발생한 에러"
+  },
+  {
+    id: 52, freq: 2, tag: "안전관리",
+    q: "안전관리자 정수 이상으로 증원·교체 임명할 수 있는 사유 3가지를 쓰시오.",
+    a: "① 중대재해가 연간 2건 이상 발생한 경우\n② 해당 사업장의 연간 재해율이 같은 업종의 평균 재해율의 2배 이상인 경우\n③ 관리자가 질병이나 그 밖의 사유로 3개월 이상 직무를 수행할 수 없게 된 경우\n④ 화학적 인자로 인한 직업성 질병자가 연간 3명 이상 발생한 경우"
+  },
+  {
+    id: 53, freq: 2, tag: "안전관리",
+    q: "Fail Safe와 Fool Proof의 개념을 설명하시오.",
+    a: "**Fail Safe**\n인간 또는 기계에 과오나 동작상의 실수가 있어도 사고를 발생시키지 않도록 2중, 3중으로 통제를 가하는 것 (기계가 고장나도 안전 쪽으로 작동)\n\n**Fool Proof**\n인간의 착오, 미스 등 이른바 휴먼에러가 발생하더라도 기계설비나 그 부품은 안전 쪽으로 작동하도록 설계하는 안전설계 기법의 하나"
+  },
+  {
+    id: 54, freq: 2, tag: "안전관리",
+    q: "무재해운동 추진 중 재해가 발생하여도 무재해로 인정되는 경우 4가지를 쓰시오.",
+    a: "① 출·퇴근 도중에 발생한 재해\n② 업무시간 외에 발생한 재해\n③ 운동경기 등 각종 행사 중 발생한 재해\n④ 업무수행 중 사고 중 천재지변으로 발생한 사고"
+  },
+  {
+    id: 55, freq: 2, tag: "안전관리",
+    q: "산업안전보건법상 중대재해의 종류 3가지를 쓰시오.",
+    a: "① 사망자가 1명 이상 발생한 재해\n② 3개월 이상의 요양이 필요한 부상자가 동시에 2명 이상 발생한 재해\n③ 부상자 또는 직업성 질병자가 동시에 10명 이상 발생한 재해"
+  },
+  {
+    id: 56, freq: 2, tag: "기계안전",
+    q: "광전자식 방호장치(프레스)에 대한 다음 사항을 설명하시오. (형식/구성, 램프색상, 전원변동 허용범위)",
+    a: "① 프레스 또는 전단기에서 일반적으로 많이 활용되는 형태로서 투광부, 수광부, 컨트롤 부분으로 구성되며, 신체의 일부가 광선을 차단하면 기계를 급정지시키는 방호장치로 A-1 분류에 해당\n\n② 정상동작 표시램프는 녹색, 위험표시 램프는 빨간색으로 하며, 쉽게 근로자가 볼 수 있는 곳에 설치해야 한다\n\n③ 방호장치는 릴레이, 리밋 스위치 등의 전기부품의 고장, 전원전압의 변동 및 정전에 의해 슬라이드가 불시에 동작하지 않아야 하며, 사용전원전압의 ±20%의 변동에 대하여 정상으로 작동되어야 한다"
+  },
+
+  // === 작업시작 전 점검사항 ===
+  {
+    id: 57, freq: 2, tag: "작업점검",
+    q: "공기압축기 작업시작 전 점검사항을 쓰시오.",
+    a: "① 압력방출장치의 기능\n② 언로드밸브(Unload Valve)의 기능\n③ 윤활유의 상태\n④ 드레인밸브의 조작 및 배수\n⑤ 회전부의 덮개 또는 울\n⑥ 그 밖의 연결 부위의 이상 유무"
+  },
+  {
+    id: 58, freq: 2, tag: "작업점검",
+    q: "크레인 작업시작 전 점검사항을 쓰시오.",
+    a: "① 권과방지장치, 브레이크, 클러치 및 운전장치의 기능\n② 주행로의 상측 및 트롤리(Trolley)가 횡행하는 레일의 상태\n③ 와이어로프가 통하고 있는 곳의 상태"
+  },
+  {
+    id: 59, freq: 2, tag: "작업점검",
+    q: "이동식 크레인 작업시작 전 점검사항을 쓰시오.",
+    a: "① 권과방지장치나 그 밖의 경보장치의 기능\n② 브레이크, 클러치 및 조정장치의 기능\n③ 와이어로프가 통하고 있는 곳 및 작업장소의 지반상태"
+  },
+  {
+    id: 60, freq: 2, tag: "작업점검",
+    q: "지게차(구내운반차) 작업시작 전 점검사항을 쓰시오.",
+    a: "① 제동장치 및 조종장치 기능의 이상 유무\n② 하역장치 및 유압장치 기능의 이상 유무\n③ 바퀴의 이상 유무\n④ 전조등, 후미등, 방향지시기 및 경보장치 기능의 이상 유무"
+  },
+  {
+    id: 61, freq: 2, tag: "작업점검",
+    q: "근로자가 반복하여 중량물을 취급하는 작업시 점검사항을 쓰시오.",
+    a: "① 중량물 취급의 올바른 자세 및 복장\n② 위험물이 날아 흩어짐에 따른 보호구의 착용\n③ 카바이드·생석회 등과 같이 온도상승이나 습기에 의하여 위험성이 존재하는 중량물의 취급방법\n④ 그 밖에 하역운반기계등의 적절한 사용방법"
+  },
+
+  // === 설치기준 ===
+  {
+    id: 62, freq: 2, tag: "건설안전",
+    q: "공사용 가설도로 설치기준 4가지를 쓰시오.",
+    a: "① 차량의 속도제한 표지를 부착할 것\n② 도로와 작업장이 접하여 있을 경우에는 방책 등을 설치할 것\n③ 도로는 배수를 위하여 경사지게 설치하거나 배수시설을 설치할 것\n④ 도로는 장비와 차량이 안전하게 운행할 수 있도록 견고하게 설치할 것"
+  },
+  {
+    id: 63, freq: 2, tag: "건설안전",
+    q: "낙하물 방지망 또는 방호선반의 설치기준을 쓰시오.",
+    a: "① 높이 10m 이내마다 설치하고, 내민 길이는 벽면으로부터 2m 이상으로 할 것\n② 수평면과의 각도는 20도 이상 30도 이하를 유지할 것"
+  },
+  {
+    id: 64, freq: 2, tag: "건설안전",
+    q: "계단의 설치기준 4가지를 쓰시오. (강도, 폭, 계단참, 안전난간)",
+    a: "① 계단 및 계단참을 설치하는 경우 매 제곱미터당 500kg 이상의 하중에 견딜 수 있는 강도를 가진 구조로 설치하여야 하며, 안전율은 4 이상으로 하여야 한다\n② 계단을 설치하는 경우 그 폭을 1m 이상으로 하여야 한다\n③ 높이가 3m를 초과하는 계단에는 높이 3m 이내마다 너비 1.2m 이상의 계단참을 설치하여야 한다\n④ 높이 1m 이상인 계단의 개방된 측면에 안전난간을 설치하여야 한다"
+  },
+  {
+    id: 65, freq: 2, tag: "건설안전",
+    q: "안전난간대의 설치기준을 쓰시오. (상부난간대, 발끝막이판, 난간대, 하중)",
+    a: "① 상부난간대: 바닥면·발판 또는 경사로의 표면으로부터 90cm 이상. 상부난간대를 120cm 이하에 설치하는 경우에는 중간난간대는 상부난간대와 바닥면 등의 중간에 설치하여야 하며, 120cm 이상 지점에 설치하는 경우에는 중간난간대를 2단 이상으로 균등하게 설치하고 난간의 상하 간격은 60cm 이하가 되도록 할 것\n② 발끝막이판: 바닥면으로부터 10cm 이상의 높이를 유지할 것\n③ 난간대: 지름 2.7cm 이상의 금속제 파이프\n④ 하중: 100kg 이상 하중에 견딜 수 있는 튼튼한 구조"
+  },
+  {
+    id: 66, freq: 2, tag: "건설안전",
+    q: "내화구조 적용 범위를 쓰시오. (기둥·보, 배관·전선관 지지대, 위험물 저장·취급용기 지지대)",
+    a: "① 건축물의 기둥 및 보: 지상 1층 (지상 1층의 높이가 6m를 초과하는 경우 6m)까지\n② 배관·전선관 등의 지지대: 지상으로부터 1단 (1단의 높이가 6m를 초과하는 경우 6m)까지\n③ 위험물 저장·취급용기의 지지대(높이가 30cm 이하인 것은 제외): 지상으로부터 지지대의 끝부분까지"
+  },
+  {
+    id: 67, freq: 2, tag: "기계안전",
+    q: "와이어로프 꼬임의 종류와 연삭기 덮개 각도에 대해 설명하시오.",
+    a: "**와이어로프 꼬임**\n① 보통 꼬임(S꼬임): 로프의 꼬임 방향과 스트랜드의 꼬임 방향이 반대\n② 랭 꼬임(Z꼬임): 로프의 꼬임 방향과 스트랜드의 꼬임 방향이 동일\n\n**연삭기 덮개 각도**\n① 일반 연삭작업: 125° 이내\n② 절단·평면 연삭기: 150° 이내(반대쪽 15° 이상 노출)\n③ 탁상용 연삭기: 90° 이내(위쪽 65° 이내로 유지)\n④ 원통연삭·만능연삭기: 180° 이내"
+  },
+  {
+    id: 68, freq: 2, tag: "작업점검",
+    q: "연삭기 작동시험 확인 사항 2가지를 쓰시오.",
+    a: "① 연삭숫돌과 덮개의 접촉 여부\n② 탁상용 연삭기는 덮개, 워크레스트(Work Rest) 및 조정편의 부착 상태의 적합성 여부"
+  },
+  {
+    id: 69, freq: 2, tag: "전기안전",
+    q: "감전방지용 누전차단기 설치 기준 4가지를 쓰시오.",
+    a: "① 대지전압이 150V를 초과하는 이동형 또는 휴대형 전기기계·기구\n② 철판·철골 위 등 도전성이 높은 장소에서 사용하는 이동형 또는 휴대형 전기기계·기구\n③ 임시배선의 전로가 설치되는 장소에서 사용하는 이동형 또는 휴대형 전기기계·기구\n④ 물 등 도전성이 높은 액체가 있는 습윤장소에서 사용하는 저압용 전기기계·기구"
+  },
+  {
+    id: 70, freq: 2, tag: "전기안전",
+    q: "누전차단기의 구성요소와 성능기준을 쓰시오.",
+    a: "**구성요소**: 지락검출장치, 트립코일, 개폐기구 등\n\n**성능기준**\n① 중감도형 누전차단기: 정격감도전류가 50mA ~ 1,000mA 이하\n② 시연형 누전차단기: 동작시간이 0.1초 초과 2초 이내"
+  },
+  {
+    id: 71, freq: 2, tag: "전기안전",
+    q: "내전압용 절연장갑의 등급별 최대사용전압(교류/직류)과 색상을 쓰시오.",
+    a: "**등급 | 교류(V, 실효값) | 직류(V) | 색상**\n• 00등급 | 500 | 750 | 갈색\n• 0등급 | 1,000 | 1,500 | 빨간색\n• 1등급 | 7,500 | 11,250 | 흰색\n• 2등급 | 17,000 | 25,500 | 노란색\n• 3등급 | 26,500 | 39,750 | 녹색\n• 4등급 | 36,000 | 54,000 | 등색(주황)"
+  },
+  {
+    id: 72, freq: 2, tag: "화학안전",
+    q: "화학설비의 용도 변경 시 점검사항 3가지를 쓰시오.",
+    a: "① 설비 내부의 폭발이나 화재의 우려가 있는 물질이 있는지 여부\n② 안전밸브, 긴급차단장치 및 그 밖의 방호장치 기능의 이상 유무\n③ 냉각장치, 가열장치, 교반장치, 압축장치, 계측장치 및 제어장치 기능의 이상 유무"
+  },
+  {
+    id: 73, freq: 2, tag: "산업안전보건법",
+    q: "신규화학물질의 제조 및 수입시 제출해야 하는 사항을 쓰시오.",
+    a: "신규화학물질을 제조하거나 수입하려는 자는 제조하거나 수입하려는 날 30일 전까지 해당 신규 화학물질의 안전·보건에 관한 자료, 독성시험 성적서, 제조 또는 사용·취급 방법을 기록한 서류 및 제조 또는 사용 공정도, 그 밖의 관련 서류를 첨부하여 고용노동부장관에게 제출하여야 한다."
+  },
+  {
+    id: 74, freq: 2, tag: "화학안전",
+    q: "화학설비의 밸브·콕과 아세틸렌 발생기의 안전기준을 쓰시오.",
+    a: "**화학설비(밸브·콕)**\n사업주는 화학설비 또는 그 배관의 밸브나 콕에는 개폐의 빈도, 위험물질 등의 종류, 온도, 농도 등에 따라 내구성이 있는 재료를 사용하여야 한다.\n\n**발생기**\n발생기에서 5m 이내 또는 발생기실에서 3m 이내의 장소에서는 흡연, 화기의 사용 또는 불꽃이 발생할 위험한 행위를 금지시킬 것"
+  },
+  {
+    id: 75, freq: 2, tag: "안전관리",
+    q: "산업안전보건법상 안전보건교육의 종류 4가지를 쓰시오.",
+    a: "① 정기교육\n② 채용시 교육\n③ 작업내용 변경시 교육\n④ 특별교육"
+  },
+  {
+    id: 76, freq: 2, tag: "안전관리",
+    q: "채용시 교육 및 작업내용 변경시의 교육 내용 4가지를 쓰시오.",
+    a: "① 산업보건 및 직업병 예방에 관한 사항\n② 물질안전보건자료에 관한 사항\n③ 직무스트레스 예방 및 관리에 관한 사항\n④ 정리정돈 및 청소에 관한 사항"
+  },
+  {
+    id: 77, freq: 2, tag: "안전관리",
+    q: "로봇작업 특별안전보건교육 내용 4가지를 쓰시오.",
+    a: "① 로봇의 기본원리, 구조 및 작업방법에 관한 사항\n② 조작방법 및 작업순서에 관한 사항\n③ 안전시설 및 안전기준에 관한 사항\n④ 이상 발생시 응급조치에 관한 사항"
+  },
+  {
+    id: 78, freq: 2, tag: "산업안전보건법",
+    q: "안전보건관리규정에 포함되어야 할 사항 4가지를 쓰시오.",
+    a: "① 안전보건교육에 관한 사항\n② 사고조사 및 대책 수립에 관한 사항\n③ 작업장의 안전 및 보건 관리에 관한 사항\n④ 안전 및 보건에 관한 관리조직과 그 직무에 관한 사항"
+  },
+  {
+    id: 79, freq: 2, tag: "화학안전",
+    q: "공정안전보고서 제출대상 사업(공정설비 종류) 5가지를 쓰시오.",
+    a: "① 원유 정제처리업\n② 기타 석유정제물 재처리업\n③ 화학 살균·살충제 및 농업용 약제 제조업\n④ 화약 및 불꽃제품 제조업\n⑤ 질소·인산 및 칼리질 비료 제조업\n⑥ 복합비료 및 그 밖의 화학비료 제조업"
+  },
+  {
+    id: 80, freq: 2, tag: "건설안전",
+    q: "지상 높이가 31m 이상 되는 건축물 건설공사시 유해위험방지계획서의 작업공종별 작업·공사 종류 4가지를 쓰시오.",
+    a: "① 가설공사\n② 구조물공사\n③ 마감공사\n④ 해체공사\n(그 외: 기계설비공사, 해체공사)"
+  },
+  {
+    id: 81, freq: 2, tag: "건설안전",
+    q: "해체작업 계획서에 포함되어야 할 사항 4가지를 쓰시오.",
+    a: "① 사업장 내 연락방법\n② 해체의 방법 및 해체순서 도면\n③ 해체물의 처분계획\n④ 해체작업용 화약류 등의 사용 계획서\n⑤ 해체작업용 기계·기구 등의 작업계획서"
+  },
+  {
+    id: 82, freq: 2, tag: "안전관리",
+    q: "차광보안경의 종류 4가지를 쓰시오.",
+    a: "① 자외선용\n② 적외선용\n③ 복합용\n④ 용접용"
+  },
+  {
+    id: 83, freq: 2, tag: "안전관리",
+    q: "자율검사프로그램 인정을 취소하거나 개선을 명할 수 있는 경우 3가지를 쓰시오.",
+    a: "① 자율검사프로그램을 인정받고도 검사를 하지 아니한 경우\n② 인정받은 자율검사프로그램의 내용에 따라 검사를 하지 아니한 경우\n③ 거짓이나 그 밖의 부정한 방법으로 자율검사프로그램을 인정받은 경우"
+  },
+  {
+    id: 84, freq: 2, tag: "안전관리",
+    q: "인간과오(휴먼에러) 분석에 사용되는 정성적 분석기법 4가지를 쓰시오.",
+    a: "① FTA (결함수 분석)\n② ETA (사건수 분석)\n③ THERP (인간실수율 예측기법)\n④ FMEA (고장형태 및 영향분석)"
+  },
+  {
+    id: 85, freq: 2, tag: "산업안전보건법",
+    q: "산업안전보건위원회의 근로자 위원 구성을 쓰시오.",
+    a: "① 근로자대표\n② 근로자 대표가 지명하는 1명 이상의 명예산업안전감독관\n③ 근로자 대표가 지명하는 9명 이내의 해당 사업장의 근로자"
+  },
+  {
+    id: 86, freq: 2, tag: "산업안전보건법",
+    q: "건설업 노사협의체의 설치 대상 사업 규모와 정기회의 시기를 쓰시오.",
+    a: "① 설치 대상: 공사금액이 120억원 이상(토목공사는 150억원 이상)인 건설업\n② 정기회의 시기: 2개월마다"
+  },
+  {
+    id: 87, freq: 2, tag: "안전관리",
+    q: "안전인증을 전부 또는 일부를 면제할 수 있는 경우 3가지를 쓰시오.",
+    a: "① 연구·개발을 목적으로 제조·수입하거나 수출을 목적으로 제조하는 경우\n② 고용노동부장관이 정하여 고시하는 외국의 안전인증기관에서 인증을 받은 경우\n③ 다른 법령에서 안전성에 관한 검사나 인증을 받은 경우"
+  },
+  {
+    id: 88, freq: 2, tag: "화학안전",
+    q: "압력용기 가스용기의 종류별 색상을 쓰시오. (산소, 아세틸렌, 암모니아, 질소)",
+    a: "① 산소: 녹색\n② 아세틸렌: 황색\n③ 암모니아: 백색\n④ 질소: 회색\n⑤ 수소: 주황색\n⑥ 액화탄산가스: 청색\n⑦ 액화염소: 갈색"
+  },
+  {
+    id: 89, freq: 2, tag: "건설안전",
+    q: "타워크레인을 설치·조립·해체하는 작업 시 작업계획서에 포함되어야 할 내용 4가지를 쓰시오.",
+    a: "① 타워크레인의 종류 및 형식\n② 설치·조립 및 해체 순서\n③ 작업도구·장비·가설설비 및 방호설비\n④ 작업인원의 구성 및 작업근로자의 역할 범위\n⑤ 타워크레인의 지지방법"
+  },
+  {
+    id: 90, freq: 2, tag: "기계안전",
+    q: "양중기의 달기체인 사용금지 기준 3가지를 쓰시오.",
+    a: "① 달기체인의 길이가 달기체인이 제조된 때의 길이의 5%를 초과한 것\n② 링의 단면지름이 달기체인이 제조된 때의 해당 링 지름의 10%를 초과하여 감소한 것\n③ 균열이 있거나 심하게 변형된 것"
+  },
+  {
+    id: 91, freq: 2, tag: "기계안전",
+    q: "산업용 로봇 오조작 방지 지침에 포함할 사항 4가지를 쓰시오.",
+    a: "① 로봇의 조작방법 및 순서\n② 작업 중의 매니퓰레이터의 속도\n③ 2명 이상의 근로자에게 작업을 시킬 경우의 신호방법\n④ 이상을 발견한 경우의 조치\n⑤ 이상을 발견하여 로봇의 운전을 정지시킨 후 이를 재가동시킬 경우의 조치"
+  },
+  {
+    id: 92, freq: 2, tag: "건설안전",
+    q: "잠함·우물통·수직갱 등의 내부에서 굴착작업 시 준수사항 2가지를 쓰시오.",
+    a: "① 근로자가 안전하게 오르내리기 위한 설비를 설치할 것\n② 산소결핍의 우려가 있는 경우에는 산소의 농도를 측정하는 사람을 지명하여 측정하도록 할 것"
+  },
+  {
+    id: 93, freq: 2, tag: "건설안전",
+    q: "굴착깊이 2m 이상인 굴착작업 시 작업계획서에 포함할 사항 5가지를 쓰시오.",
+    a: "① 굴착방법 및 순서, 토사 반출 방법\n② 필요한 인원 및 장비 사용 계획\n③ 매설물 등에 대한 이설·보호 대책\n④ 사업장 내 연락방법 및 신호방법\n⑤ 흙막이 지보공 설치방법 및 계측계획\n⑥ 작업지휘자의 배치 계획"
+  },
+  {
+    id: 94, freq: 2, tag: "건설안전",
+    q: "콘크리트 타설작업 시 준수사항 3가지를 쓰시오.",
+    a: "① 설계도서상의 콘크리트 양생기간을 준수하여 거푸집·동바리 등을 해체할 것\n② 콘크리트를 타설하는 경우에는 편심이 발생하지 않도록 골고루 분산하여 타설할 것\n③ 콘크리트 타설작업 시 거푸집 붕괴의 위험이 발생할 우려가 있으면 충분한 보강조치를 할 것\n④ 당일의 작업 시작 전 해당 작업에 관한 거푸집·동바리의 변형·변위 및 지반의 침하 유무 등을 점검하고 이상이 있으면 보수할 것"
+  },
+  {
+    id: 95, freq: 2, tag: "건설안전",
+    q: "작업발판 일체형 거푸집의 종류 4가지를 쓰시오.",
+    a: "① 갱폼(Gang Form)\n② 슬립폼(Slip Form)\n③ 클라이밍폼(Climbing Form)\n④ 터널 라이닝 폼(Tunnel Lining Form)"
+  }
+];
+
+</script>
+<script>
+// ===== State =====
+const STORAGE_KEY = 'kosha-exam-progress-v1';
+let state = {
+  filter: { freq: 'all', status: 'all' },
+  search: '',
+  progress: {}
+};
+
+// Load from localStorage
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state.progress = JSON.parse(raw);
+  } catch (e) {
+    console.error('Failed to load progress', e);
+  }
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  } catch (e) {
+    console.error('Failed to save progress', e);
+  }
+}
+function getEntry(id) {
+  if (!state.progress[id]) state.progress[id] = { userAnswer: '', completed: false, bookmarked: false };
+  return state.progress[id];
+}
+
+// ===== Rendering =====
+function formatAnswer(text) {
+  // Escape HTML and convert markdown-ish (**bold**) to strong
+  const esc = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+function freqLabel(f) {
+  const labels = { 5: '5회+', 4: '4회+', 3: '3회+', 2: '2회+', 1: '기타' };
+  return labels[f] || '기타';
+}
+
+function renderQuestion(q) {
+  const entry = getEntry(q.id);
+  return `
+    <article class="question-card ${entry.completed ? 'completed' : ''}" data-id="${q.id}" data-freq="${q.freq}">
+      <div class="card-header">
+        <div class="q-number">${String(q.id).padStart(2, '0')}</div>
+        <div class="q-meta">
+          <span class="freq-badge freq-${q.freq}">${freqLabel(q.freq)}</span>
+          <span class="tag">${q.tag}</span>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn bookmark-btn ${entry.bookmarked ? 'active' : ''}" data-action="bookmark" data-id="${q.id}" title="북마크">
+            ★
+          </button>
+          <button class="icon-btn completed-btn ${entry.completed ? 'active' : ''}" data-action="complete" data-id="${q.id}" title="완료 표시">
+            ✓
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="question-text">${escapeHtml(q.q)}</div>
+        <div class="answer-input-wrap">
+          <div class="answer-input-label">
+            <span>내 답안 · Write your answer</span>
+            <span class="save-indicator" id="save-${q.id}">저장됨</span>
+          </div>
+          <textarea class="answer-input" data-id="${q.id}" placeholder="여기에 답을 서술하세요...">${escapeHtml(entry.userAnswer)}</textarea>
+        </div>
+        <button class="answer-toggle" data-action="toggle-answer" data-id="${q.id}">
+          <span class="arrow">▶</span>
+          <span>모범답안 보기</span>
+        </button>
+        <div class="model-answer" id="answer-${q.id}">
+          <div class="model-answer-label">모범답안 · Model Answer</div>
+          <div class="model-answer-content">${formatAnswer(q.a)}</div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function matchesFilter(q) {
+  // Freq filter
+  if (state.filter.freq !== 'all' && String(q.freq) !== state.filter.freq) return false;
+
+  // Status filter
+  const entry = getEntry(q.id);
+  if (state.filter.status === 'done' && !entry.completed) return false;
+  if (state.filter.status === 'todo' && entry.completed) return false;
+  if (state.filter.status === 'bookmark' && !entry.bookmarked) return false;
+
+  // Search filter
+  if (state.search) {
+    const s = state.search.toLowerCase();
+    if (!q.q.toLowerCase().includes(s) && !q.a.toLowerCase().includes(s) && !q.tag.toLowerCase().includes(s)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function renderList() {
+  const filtered = QUESTIONS.filter(matchesFilter);
+  const list = document.getElementById('question-list');
+  const empty = document.getElementById('empty');
+
+  if (filtered.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    list.innerHTML = filtered.map(renderQuestion).join('');
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  const total = QUESTIONS.length;
+  const done = QUESTIONS.filter(q => getEntry(q.id).completed).length;
+  const bookmarked = QUESTIONS.filter(q => getEntry(q.id).bookmarked).length;
+  const written = QUESTIONS.filter(q => getEntry(q.id).userAnswer.trim().length > 0).length;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-total-2').textContent = total;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-bookmark').textContent = bookmarked;
+  document.getElementById('stat-written').textContent = written;
+  document.getElementById('progress-fill').style.width = (done / total * 100) + '%';
+
+  // Freq counts
+  const counts = { all: total, 5: 0, 4: 0, 3: 0, 2: 0 };
+  QUESTIONS.forEach(q => { if (counts[q.freq] !== undefined) counts[q.freq]++; });
+  document.getElementById('c-all').textContent = counts.all;
+  document.getElementById('c-5').textContent = counts[5];
+  document.getElementById('c-4').textContent = counts[4];
+  document.getElementById('c-3').textContent = counts[3];
+  document.getElementById('c-2').textContent = counts[2];
+}
+
+// ===== Event handlers =====
+function initFilters() {
+  document.querySelectorAll('.chip[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filterType = btn.dataset.filter;
+      const value = btn.dataset.value;
+      // Toggle active state within same filter group
+      document.querySelectorAll(`.chip[data-filter="${filterType}"]`).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.filter[filterType] = value;
+      renderList();
+    });
+  });
+
+  const searchInput = document.getElementById('search');
+  let searchTimeout;
+  searchInput.addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      state.search = e.target.value.trim();
+      renderList();
+    }, 200);
+  });
+}
+
+function initListActions() {
+  const list = document.getElementById('question-list');
+
+  // Toggle answer, bookmark, complete
+  list.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+    const id = target.dataset.id;
+
+    if (action === 'toggle-answer') {
+      const answerEl = document.getElementById(`answer-${id}`);
+      answerEl.classList.toggle('show');
+      target.classList.toggle('expanded');
+      const label = target.querySelector('span:last-child');
+      label.textContent = answerEl.classList.contains('show') ? '모범답안 접기' : '모범답안 보기';
+    } else if (action === 'bookmark') {
+      const entry = getEntry(id);
+      entry.bookmarked = !entry.bookmarked;
+      target.classList.toggle('active');
+      saveProgress();
+      updateStats();
+      // If filtering by bookmark, re-render
+      if (state.filter.status === 'bookmark') renderList();
+    } else if (action === 'complete') {
+      const entry = getEntry(id);
+      entry.completed = !entry.completed;
+      target.classList.toggle('active');
+      const card = target.closest('.question-card');
+      card.classList.toggle('completed');
+      saveProgress();
+      updateStats();
+      if (state.filter.status === 'done' || state.filter.status === 'todo') renderList();
+    }
+  });
+
+  // Answer input auto-save
+  let saveTimeouts = {};
+  list.addEventListener('input', (e) => {
+    if (!e.target.classList.contains('answer-input')) return;
+    const id = e.target.dataset.id;
+    const entry = getEntry(id);
+    entry.userAnswer = e.target.value;
+
+    // Debounced save with indicator
+    clearTimeout(saveTimeouts[id]);
+    saveTimeouts[id] = setTimeout(() => {
+      saveProgress();
+      updateStats();
+      const indicator = document.getElementById(`save-${id}`);
+      if (indicator) {
+        indicator.classList.add('show');
+        setTimeout(() => indicator.classList.remove('show'), 1500);
+      }
+    }, 500);
+  });
+}
+
+// ===== Data management =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function initDataManagement() {
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const dataStr = JSON.stringify(state.progress, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const now = new Date();
+    const stamp = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
+    a.href = url;
+    a.download = `kosha-exam-progress-${stamp}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('진행 상황을 파일로 저장했어요');
+  });
+
+  document.getElementById('btn-import').addEventListener('click', () => {
+    document.getElementById('import-file').click();
+  });
+
+  document.getElementById('import-file').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (typeof imported !== 'object') throw new Error('Invalid format');
+        state.progress = imported;
+        saveProgress();
+        renderList();
+        showToast('진행 상황을 불러왔어요');
+      } catch (err) {
+        showToast('파일을 읽을 수 없어요');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (!confirm('정말 모든 답안과 체크 표시를 지울까요? 되돌릴 수 없습니다.')) return;
+    state.progress = {};
+    saveProgress();
+    renderList();
+    showToast('모두 초기화했어요');
+  });
+}
+
+// ===== Init =====
+function setDate() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  document.getElementById('today').textContent = `${y}.${m}.${d}`;
+}
+
+function init() {
+  setDate();
+  loadProgress();
+  renderList();
+  initFilters();
+  initListActions();
+  initDataManagement();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+
+
+<script>
+// 서비스 워커 등록
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then((reg) => console.log('SW registered:', reg.scope))
+      .catch((err) => console.log('SW registration failed:', err));
+  });
+}
+
+// iOS Safari에서 홈화면 추가 시 안내
+window.addEventListener('DOMContentLoaded', () => {
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone;
+  const shownBefore = localStorage.getItem('ios-install-hint-shown');
+  
+  if (isIOS && !isStandalone && !shownBefore) {
+    setTimeout(() => {
+      const hint = document.createElement('div');
+      hint.style.cssText = 'position:fixed;bottom:20px;left:20px;right:20px;background:#1A1A1A;color:#F7F3EA;padding:16px 20px;font-size:13px;line-height:1.6;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,0.2);';
+      hint.innerHTML = '<div style="margin-bottom:8px;font-weight:600;">📱 홈 화면에 앱처럼 추가하기</div><div>공유 버튼(⬆️) → "홈 화면에 추가"를 누르세요</div><button style="margin-top:10px;background:#F4C430;color:#1A1A1A;border:none;padding:6px 12px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:600;" onclick="this.parentElement.remove();localStorage.setItem(\'ios-install-hint-shown\',\'1\');">알겠어요</button>';
+      document.body.appendChild(hint);
+    }, 3000);
+  }
+});
+</script>
+
+</body>
+</html>
